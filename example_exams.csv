@@ -1,0 +1,36 @@
+id,exam,question_id,domain,question,rubric,reference,answer,max_mark,human_mark
+exam1-q1,exam1,q1,code,Write a Java method int sum(int[] values) that returns the sum of the elements of the array.,"- [1 mark(s)] Declares the method with the given signature
+- [2 mark(s)] Visits every element of the array
+- [1 mark(s)] Adds the elements up and returns the total",,"int sum(int[] values) {
+    int total = 0;
+    for (int i = 0; i < values.length; i++) {
+        total += values[i];
+    }
+    return total;
+}",4,4
+exam1-q2,exam1,q2,code,Write a Java method boolean isPalindrome(String text) that returns true when the text reads the same in both directions. An empty or null text is not a palindrome.,"- [1 mark(s)] Declares the method with the given signature
+- [1 mark(s)] Returns false for an empty or null text
+- [2 mark(s)] Compares the characters from both ends until they meet",,"boolean isPalindrome(String text) {
+    for (int i = 0; i < text.length(); i++) {
+        if (text.charAt(i) != text.charAt(text.length() - i)) return false;
+    }
+    return true;
+}",4,2
+exam2-q1,exam2,q1,code,Write a Java method int sum(int[] values) that returns the sum of the elements of the array.,"- [1 mark(s)] Declares the method with the given signature
+- [2 mark(s)] Visits every element of the array
+- [1 mark(s)] Adds the elements up and returns the total",,"int sum(int[] values) {
+    int total;
+    for (int i = 1; i < values.length; i++)
+        total = values[i]
+    return total;
+}",4,2
+exam2-q2,exam2,q2,code,Write a Java method boolean isPalindrome(String text) that returns true when the text reads the same in both directions. An empty or null text is not a palindrome.,"- [1 mark(s)] Declares the method with the given signature
+- [1 mark(s)] Returns false for an empty or null text
+- [2 mark(s)] Compares the characters from both ends until they meet",,"boolean isPalindrome(String text) {
+    if (text == null || text.isEmpty()) return false;
+    int i = 0, j = text.length() - 1;
+    while (i < j) {
+        if (text.charAt(i++) != text.charAt(j--)) return false;
+    }
+    return true;
+}",4,4
