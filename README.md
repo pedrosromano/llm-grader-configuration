@@ -13,7 +13,7 @@ their own answers, repeat the study's comparisons with other models, and recompu
 | `prompts.py` | Every prompt of the study, verbatim. |
 | `prepare_datasets.py` | Turns each public dataset into an answers file for `grade.py`, with the questions, guidance, answers, and human marks exactly as the study used them. |
 | `recompute.py` | The analysis: agreement, intervals over answers and over questions or exams, p-values, the tests against the margin, error, consistency, zero grades, cost, and the conversation state. It recomputes the paper's results on the datasets below and analyses new grades produced by `grade.py`. |
-| `grades.csv.gz` | The grades behind the paper's results on the public datasets of the study (Mohler, SemEval-2013 Task 7, Rubric Is All You Need) and on the two validation datasets (SAF, HARMOGEN-R): 264,806 graded calls, one row per answer, configuration, and repetition. |
+| `grades.csv.gz` | The grades behind the paper's results on the public datasets of the study (Mohler, SemEval-2013 Task 7, Rubric Is All You Need) and on the two validation datasets (SAF, HARMOGEN-R): 265,681 graded calls, one row per answer, configuration, and repetition. |
 | `harmogenr_instructors.csv` | The grades of the four HARMOGEN-R instructors on the 0 to 1 scale, for the comparison of models and instructors. |
 | `example_answers.csv`, `example_exams.csv` | Four invented answers and two invented exams, to try `grade.py`. |
 
@@ -27,7 +27,7 @@ released; no file here holds anything from it.
 for this release and checked against that code. `output_parser.py` is the parser that we ran, and `prompts.py`
 holds the prompt files that we ran.
 
-- For each of the 354,902 grades stored in the study, `grade.py` builds the same prompt, character by character,
+- For each of the 355,777 grades stored in the study, `grade.py` builds the same prompt, character by character,
   and reads the same grade from the model's output. This covers one question per call, whole exams, and shared
   conversations. It also builds the same request as the study for each of the six model backends.
 - From the public datasets, `prepare_datasets.py` writes the same question, guidance, answer, and human mark that
@@ -96,7 +96,12 @@ The settings of the study, per model:
 `--api chat`, the default, is the OpenAI-compatible chat interface, which most providers offer. `--api openai`
 is for OpenAI's reasoning models, which take no temperature. `--api anthropic` is Anthropic's Messages API,
 with the JSON object that the prompt asks for set as the output format. The calls of the study were made between
-June and November 2026; providers change the models they serve, so check the identifiers before a new run.
+June and November 2026, and those of the check with the recommended sampling (below) in December 2026; providers
+change the models they serve, so check the identifiers before a new run.
+
+One check graded the 175 Mohler answers of the reasoning comparison again with Qwen3.5, reasoning on, and the
+sampling that its model card recommends for thinking mode, in place of temperature 0:
+`--temperature 1.0 --top-p 0.95 --extra '{"top_k": 20, "presence_penalty": 1.5}'`.
 
 ## The datasets of the study
 
@@ -132,7 +137,8 @@ python recompute.py --levels 7       # agreement on five or seven levels; --halv
 It prints these tables from `grades.csv.gz`:
 
 1. Reasoning off and on (RQ1), with the output tokens that reasoning adds and the change in consistency; the
-   reasoning runs that reached the output limit, and the result without them.
+   reasoning runs that reached the output limit, and the result without them; Qwen3.5 on Mohler with the sampling
+   that its model card recommends.
 2. Evaluation guidance (RQ2).
 3. SemEval with its own two labels: accuracy and area under the ROC curve.
 4. Decomposition (RQ3).
@@ -190,7 +196,7 @@ or more). The other comparisons of the study follow the same pattern:
 
 | Column | Meaning |
 |---|---|
-| `experiment` | `main` (the comparisons of RQ1 to RQ4), `follow_up_partial_credit` (the first part of the follow-up experiment: the strict, partial-credit, and justification-first prompts), `follow_up_prompt_engineering` (the candidate prompts and the code prompt on RIAYN, with the partial-credit prompt graded in the same batch), `validation` (SAF and HARMOGEN-R) |
+| `experiment` | `main` (the comparisons of RQ1 to RQ4), `follow_up_partial_credit` (the first part of the follow-up experiment: the strict, partial-credit, and justification-first prompts), `follow_up_prompt_engineering` (the candidate prompts and the code prompt on RIAYN, with the partial-credit prompt graded in the same batch), `validation` (SAF and HARMOGEN-R), `sampling_check` (Qwen3.5 on the 175 Mohler answers of the reasoning comparison, reasoning on, with the sampling that its model card recommends) |
 | `dataset` | `mohler`, `semeval`, `riayn`, `saf`, `harmogenr` |
 | `question_id`, `item_id` | identifiers of the question and of the answer, as written by `prepare_datasets.py` |
 | `model` | Qwen3.5-35B-A3B, DeepSeek-V4-Flash, GLM-5.1, GPT-5.1, Claude Sonnet 4.6 |

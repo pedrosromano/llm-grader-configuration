@@ -234,6 +234,19 @@ def reasoning(study, base):
                      "their share of the output tokens %", "change, as in the paper", "change, without those runs"])
 
 
+def recommended_sampling(g, study, base):
+    """Qwen3.5 on the sampled Mohler answers once more, reasoning on, with the sampling that its model card recommends for thinking
+    mode (temperature 1.0, top-p 0.95, top-k 20, presence penalty 1.5), next to the study's runs at temperature 0."""
+    again = cell(g, experiment="sampling_check")
+    d = cell(study, model=again.model.iloc[0], dataset="mohler", **base)
+    off = cell(d, reasoning="off")
+    off = off[off.item_id.isin(set(again.item_id))]
+    lines = [[name, len(on), int(on.fallback.sum())] + row(off, on) + [f"{on.output_tokens.mean():.0f}"]
+             for name, on in (("temperature 0 (the study)", cell(d, reasoning="on")), ("recommended sampling", again))]
+    return table("Qwen3.5 on Mohler, reasoning off (before) and on (after): the study's sampling and the one its model card recommends",
+                 lines, ["sampling, reasoning on", "runs", "without a grade"] + COLUMNS + ["output tokens per run, on"])
+
+
 def guidance(study, base):
     lines = []
     for (model, ds), d in study.groupby(["model", "dataset"]):
@@ -526,6 +539,7 @@ def main():
     configurations = pd.concat([study, f1[(f1.prompt != "strict") | (f1.model == CLAUDE)], f2[f2.prompt == "code_prompt"]])
 
     reasoning(study, base)
+    recommended_sampling(g, study, base)
     guidance(study, base)
     if METRIC == "qwk":
         semeval(study, base)
