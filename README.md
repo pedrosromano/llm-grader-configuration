@@ -115,7 +115,7 @@ HARMOGEN-R beautifulsoup4 and lxml.
 | SemEval-2013 Task 7 | `github.com/myrosia/semeval-2013-task7`, the archive `semeval-5way.zip`, unzipped | `python prepare_datasets.py semeval PATH/semeval-5way` |
 | Rubric Is All You Need (RIAYN) | `huggingface.co/datasets/BITS-Pilani-GRC/RubricEval`, the folder `dsa_data` | `python prepare_datasets.py riayn PATH/RubricEval/dsa_data` |
 | SAF | `huggingface.co/datasets/Short-Answer-Feedback/saf_communication_networks_english`, the four parquet files `train`, `validation`, `test_unseen_answers`, and `test_unseen_questions` in one folder | `python prepare_datasets.py saf PATH` |
-| HARMOGEN-R | `doi.org/10.5281/zenodo.17284944`, version 2.0, the tables `questions.csv`, `student_responses.csv`, `question_criterias.csv`, and `evaluations.csv` in one folder | `python prepare_datasets.py harmogenr PATH` |
+| HARMOGEN-R | `doi.org/10.5281/zenodo.19534458` (version 2.0), the tables `questions.csv`, `student_responses.csv`, `question_criterias.csv`, and `evaluations.csv` of its folder `csv/tables` | `python prepare_datasets.py harmogenr PATH/csv/tables` |
 
 We fetched the first three in June 2026 and the last two in October 2026. The files written hold the answers
 graded in the study: all 2,273 of Mohler, 149 of RIAYN (one of its 150 has no human score), the 129 non-empty
